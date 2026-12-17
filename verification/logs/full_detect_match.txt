@@ -1,0 +1,17 @@
+# command: python verification/match_detections.py <repo>\runs\detect\cpu_full
+# exit code: 0
+# finished: 2026-12-17T04:03:46
+# log cleaning: paths -> <repo>/<home>, ANSI colours and progress-bar redraws removed, 0 repeated environment-warning lines dropped (see NOISE in run_smoke.py)
+
+Screenshot 2023-11-05 104513: ground-truth boxes=1; TP (conf 0.62, IoU 0.80)
+Screenshot 2023-11-05 104530: ground-truth boxes=1; TP (conf 0.67, IoU 0.89)
+Screenshot 2023-11-05 104642: ground-truth boxes=1; TP (conf 0.64, IoU 0.91)
+Screenshot 2023-11-05 105139: ground-truth boxes=1; TP (conf 0.61, IoU 0.73)
+Screenshot 2023-11-05 105250: ground-truth boxes=1; 1 missed
+Screenshot 2023-11-05 105358: ground-truth boxes=1; TP (conf 0.64, IoU 0.66)
+Screenshot 2023-11-05 105512: ground-truth boxes=1; FP (conf 0.66, best IoU 0.31); 1 missed
+Screenshot 2023-11-05 105546: ground-truth boxes=1; 1 missed
+Screenshot 2023-11-06 204937: ground-truth boxes=0; FP (conf 0.35, best IoU 0.00)
+Screenshot 2023-11-06 205306: ground-truth boxes=0; FP (conf 0.50, best IoU 0.00)
+
+IoU threshold 0.5: TP=5, FP=3, missed=3 of 8 ground-truth boxes

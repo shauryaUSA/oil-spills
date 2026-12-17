@@ -1,0 +1,6 @@
+weights: <repo>\runs\train\cpu_long\weights\best.pt
+size: 14280936 bytes
+mtime: 2026-12-17T03:54:16
+train step started: 2026-12-17T03:04:06
+written by this training run: True
+sha256: f17ed6c84a7e5cd3f949b8e0d53e4115e612aee35db033cab42052d257db9c40
