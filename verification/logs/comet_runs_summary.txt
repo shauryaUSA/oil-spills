@@ -1,0 +1,46 @@
+# command: python verification/summarize_comet.py master
+21 Comet archives at master:.cometml-runs/
+
+0a984e93306d446bb8fccd1b19b9e781.zip: Unexpected error detected in the user script: Exception('Dataset not found ❌')
+    command: yolov5/train.py --batch 165 --epochs 3 --data dataset.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+11d51fa56fed4f4fba99352e2b2a2ac3.zip: empty archive
+1ac481627956422c9777a8effd48add0.zip: empty archive
+26820cf84ef34993a540572e5c1c578d.zip: Unexpected error detected in the user script: RuntimeError('non-positive stride is not supported')
+    command: yolov5/train.py --batch 165 --epochs 3 --data dataset.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+273f20ccdd9445508ec251d7fc93dd42.zip: Unexpected error detected in the user script: Exception('Dataset not found ❌')
+    command: yolov5/train.py --batch 165 --epochs 3 --data dataset.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+2870ae5753da4afebaea777154908ced.zip: empty archive
+2e84fdf5884543d48c211c22824a7871.zip: empty archive
+3526a83d00ab48c7ad89d7c10c0fd2d0.zip: Unexpected error detected in the user script: FileNotFoundError(2, 'No such file or directory')
+    command: yolov5/train.py --batch 165 --epochs 3 --data dataset.yaml --cfg yolov5.yaml --weights yolov5.pt --cache
+39996316c0d44cd58b4cd430bdc20995.zip: Unexpected error detected in the user script: Exception('Dataset not found ❌')
+    command: yolov5/train.py --batch 165 --epochs 3 --data dataset.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+3e6b92280c5947868144e8ba415157b4.zip: Unexpected error detected in the user script: Exception('Dataset not found ❌')
+    command: yolov5/train.py --batch 165 --epochs 3 --data dataset.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+400f34f288644338ab5ef698e863a18e.zip: Unexpected error detected in the user script: Exception('Dataset not found ❌')
+    command: yolov5/train.py --batch 165 --epochs 3 --data dataset.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+465a6d5f6d4d43d689cb26f3eb58226c.zip: Unexpected error detected in the user script: RuntimeError('non-positive stride is not supported')
+    command: yolov5/train.py --batch 165 --epochs 3 --data dataset.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+69feca52c40945c88ec4f9bbe4bd72b4.zip: Unexpected error detected in the user script: Exception('Dataset not found ❌')
+    command: yolov5/train.py --batch 165 --epochs 3 --data dataset.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+70b1c764c5144388956bee0c87dd5135.zip: empty archive
+96f9d9b95add4410b7b73bc1d2f18071.zip: Unexpected error detected in the user script: Exception('Dataset not found ❌')
+    command: yolov5/train.py --batch 165 --epochs 3 --data oil_spill_data.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+9be58cc84bbf4288aa0ec1acfd8435b0.zip: empty archive
+af3323c6505b41f5b80bac79f7f28eee.zip: empty archive
+be92e670a2ae47caaa61a8a39c939682.zip: Unexpected error detected in the user script: Exception('Dataset not found ❌')
+    command: yolov5/train.py --batch 165 --epochs 3 --data dataset.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+cb7c3f0c6898489587712f5f9ec6f23d.zip: empty archive
+cf682f4db58a4ce297d9c0dca5fee3e3.zip: Unexpected error detected in the user script: Exception('Dataset not found ❌')
+    command: yolov5/train.py --batch 165 --epochs 3 --data oil_spill_data.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+d47e64bdb5cf4e1fbdb784ae798ac979.zip: Unexpected error detected in the user script: Exception('Dataset not found ❌')
+    command: yolov5/train.py --batch 165 --epochs 3 --data dataset.yaml --cfg yolov5.yaml --weights yolov5s.pt --cache
+
+Outcome counts:
+  10  Unexpected error detected in the user script: Exception('Dataset not found ❌')
+   8  empty archive
+   2  Unexpected error detected in the user script: RuntimeError('non-positive stride is not supported')
+   1  Unexpected error detected in the user script: FileNotFoundError(2, 'No such file or directory')
+
+Runs that logged any non-system metric: 0
+# exit code: 0

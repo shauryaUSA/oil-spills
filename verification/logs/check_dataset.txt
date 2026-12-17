@@ -1,0 +1,25 @@
+# command: python verification/check_dataset.py
+# exit code: 0
+# finished: 2026-12-17T00:37:19
+# log cleaning: paths -> <repo>/<home>, ANSI colours and progress-bar redraws removed, 0 repeated environment-warning lines dropped (see NOISE in run_smoke.py)
+
+dataset.yaml: dataset.yaml
+dataset root: datasets\Oil Spills Dataset
+dataset.yaml nc=1 names=['Oil spill']
+obj.names: ['Oil spill']
+yolov5.yaml nc=1
+
+split  images labelled w/ boxes backgr. boxes no-label orphan-lbl
+WARN:  [train] no label file for 'Screenshot 2023-11-05 110208.png' (YOLOv5 treats it as a background image)
+WARN:  [train] no label file for 'Screenshot 2023-11-05 110216.png' (YOLOv5 treats it as a background image)
+train     165      163       83      82    86        2          0
+val        22       22       17       5    17        0          0
+test       20       20        8      12     8        0          0
+
+overlap train/val: by filename=0, by SHA-256=0
+overlap train/test: by filename=0, by SHA-256=0
+overlap val/test: by filename=0, by SHA-256=0
+
+class ids used in labels: {0: 111} (names: ['Oil spill'])
+
+RESULT: 0 error(s), 2 warning(s) -> PASS

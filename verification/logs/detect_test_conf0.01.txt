@@ -1,0 +1,36 @@
+# command: python scripts/detect.py --weights <repo>\runs\train\smoke\weights\best.pt --imgsz 320 --device cpu --name smoke_lowconf --conf-thres 0.01 --source <repo>\datasets\Oil Spills Dataset\images\test -- --save-txt --save-conf
+# exit code: 0
+# finished: 2026-12-17T01:51:21
+# log cleaning: paths -> <repo>/<home>, ANSI colours and progress-bar redraws removed, 4 repeated environment-warning lines dropped (see NOISE in run_smoke.py)
+
+[run] <repo>\.venv\Scripts\python.exe <repo>\yolov5\detect.py --weights <repo>\runs\train\smoke\weights\best.pt --source "<repo>\datasets\Oil Spills Dataset\images\test" --data <repo>\runs\.data\dataset.yaml --imgsz 320 --conf-thres 0.01 --iou-thres 0.45 --project <repo>\runs\detect --name smoke_lowconf --device cpu --save-txt --save-conf
+detect: weights=['<repo>\\runs\\train\\smoke\\weights\\best.pt'], source=<repo>\datasets\Oil Spills Dataset\images\test, data=<repo>\runs\.data\dataset.yaml, imgsz=[320, 320], conf_thres=0.01, iou_thres=0.45, max_det=1000, device=cpu, view_img=False, save_txt=True, save_csv=False, save_conf=True, save_crop=False, nosave=False, classes=None, agnostic_nms=False, augment=False, visualize=False, update=False, project=<repo>\runs\detect, name=smoke_lowconf, exist_ok=False, line_thickness=3, hide_labels=False, hide_conf=False, half=False, dnn=False, vid_stride=1
+YOLOv5  2026-12-16 Python-3.12.16 torch-2.5.1+cpu CPU
+
+<repo>\yolov5\models\experimental.py:79: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(attempt_download(w), map_location='cpu')  # load
+Fusing layers... 
+YOLOv5 summary: 157 layers, 7012822 parameters, 0 gradients, 15.8 GFLOPs
+image 1/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-05 104513.png: 224x320 116 Oil spills, 519.9ms
+image 2/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-05 104530.png: 224x320 152 Oil spills, 426.7ms
+image 3/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-05 104642.png: 224x320 152 Oil spills, 580.1ms
+image 4/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-05 105005.png: 256x320 154 Oil spills, 677.1ms
+image 5/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-05 105139.png: 288x320 183 Oil spills, 594.9ms
+image 6/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-05 105250.png: 192x320 82 Oil spills, 571.8ms
+image 7/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-05 105358.png: 224x320 121 Oil spills, 276.1ms
+image 8/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-05 105512.png: 192x320 94 Oil spills, 561.8ms
+image 9/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-05 105546.png: 192x320 142 Oil spills, 927.4ms
+image 10/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-06 204518.png: 256x320 123 Oil spills, 959.4ms
+image 11/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-06 204540.png: 192x320 130 Oil spills, 363.1ms
+image 12/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-06 204937.png: 224x320 207 Oil spills, 689.0ms
+image 13/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-06 205306.png: 192x320 64 Oil spills, 481.2ms
+image 14/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-06 205725.png: 160x320 104 Oil spills, 670.8ms
+image 15/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-06 205917.png: 192x320 149 Oil spills, 424.9ms
+image 16/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-06 210223.png: 192x320 97 Oil spills, 213.4ms
+image 17/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-06 210313.png: 224x320 87 Oil spills, 504.3ms
+image 18/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-06 210852.png: 224x320 100 Oil spills, 504.6ms
+image 19/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-06 210916.png: 128x320 60 Oil spills, 483.8ms
+image 20/20 <repo>\datasets\Oil Spills Dataset\images\test\Screenshot 2023-11-06 211100.png: 192x320 130 Oil spills, 616.4ms
+Speed: 40.8ms pre-process, 552.3ms inference, 6.2ms NMS per image at shape (1, 3, 320, 320)
+Results saved to <repo>\runs\detect\smoke_lowconf
+20 labels saved to <repo>\runs\detect\smoke_lowconf\labels

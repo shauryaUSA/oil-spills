@@ -1,0 +1,6 @@
+weights: <repo>\runs\train\smoke\weights\best.pt
+size: 14280936 bytes
+mtime: 2026-12-17T01:33:41
+train step started: 2026-12-17T00:37:19
+written by this training run: True
+sha256: f0c88f3191561af16567fdf1e00c204dbb4ce88e8a906e413cd714c0acb1c7e6
