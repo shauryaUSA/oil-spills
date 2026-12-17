@@ -61,33 +61,51 @@ def prepare_data_yaml(data: str) -> str:
     return str(out)
 
 
-def find_latest_weights() -> Path | None:
-    """Return the newest runs/train/*/weights/best.pt, if any training run exists."""
-    candidates = sorted(
-        (RUNS_DIR / "train").glob("*/weights/best.pt"),
-        key=lambda p: p.stat().st_mtime,
-    )
-    return candidates[-1] if candidates else None
+FINISHED_MARKERS = ("results.csv", "results.png", "weights/last.pt", "weights/best.pt")
+
+
+def finished_runs() -> list[Path]:
+    """Training runs under runs/train/ that ran to completion.
+
+    A run counts as finished only if it has every file in FINISHED_MARKERS.
+    YOLOv5 writes results.png in its on_train_end hook, so interrupted or
+    still-running runs (which can already have a best.pt) are skipped. Runs
+    trained with --noplots never get results.png; pass --weights for those.
+    """
+    runs = [d for d in (RUNS_DIR / "train").glob("*") if d.is_dir()
+            and all((d / m).is_file() for m in FINISHED_MARKERS)]
+    return sorted(runs, key=lambda d: (d / "results.png").stat().st_mtime)
 
 
 def resolve_weights(weights: str | None) -> str:
     """Pick the weights to evaluate / run.
 
-    An explicit ``--weights`` wins. Otherwise use the most recent ``best.pt`` from
-    ``runs/train``. If there has been no training run yet, fail clearly instead of
-    silently falling back to the generic COCO ``yolov5s.pt`` (which knows nothing
-    about oil spills).
+    An explicit ``--weights`` wins. Otherwise use best.pt from the most recently
+    *finished* training run (see finished_runs), and print which run and file
+    were chosen. There is never a silent fallback to the generic COCO yolov5s.pt,
+    which has no oil-spill class.
     """
     if weights:
+        p = Path(weights)
+        if p.is_file():
+            print(f"[info] weights: {p} (mtime {_mtime(p)})")
         return weights
-    latest = find_latest_weights()
-    if latest is None:
+    runs = finished_runs()
+    if not runs:
         sys.exit(
-            "error: no trained weights found under runs/train/*/weights/best.pt.\n"
+            "error: no finished training run found under runs/train/ (a finished run has "
+            + ", ".join(FINISHED_MARKERS) + ").\n"
             "Train first (python scripts/train.py) or pass --weights PATH."
         )
-    print(f"[info] using latest trained weights: {latest}")
-    return str(latest)
+    best = runs[-1] / "weights" / "best.pt"
+    print(f"[info] no --weights given; using the most recently finished run: {runs[-1]}")
+    print(f"[info] weights: {best} (mtime {_mtime(best)})")
+    return str(best)
+
+
+def _mtime(p: Path) -> str:
+    import datetime as dt
+    return dt.datetime.fromtimestamp(p.stat().st_mtime).isoformat(timespec="seconds")
 
 
 def run_yolov5(script: str, args: list[str]) -> int:

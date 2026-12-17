@@ -3,11 +3,12 @@
 
 Examples
 --------
-    python scripts/evaluate.py                                   # latest best.pt, test split
+    python scripts/evaluate.py                                   # best.pt of the newest finished run, test split
     python scripts/evaluate.py --weights runs/train/exp/weights/best.pt --task val
     python scripts/evaluate.py -- --save-txt --save-conf         # extra YOLOv5 val.py flags
 
-With no ``--weights`` the newest ``runs/train/*/weights/best.pt`` is used.
+With no ``--weights``, best.pt of the most recently *finished* run in runs/train/ is used
+(see scripts/_common.py: finished_runs); the chosen run and file are printed.
 Unknown flags are passed to ``yolov5/val.py``. Plots and metrics land in
 ``runs/val/<name>/``.
 """
@@ -22,7 +23,7 @@ from _common import DATASET_YAML, RUNS_DIR, prepare_data_yaml, resolve_weights, 
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--weights", default=None, help="checkpoint to evaluate (default: latest runs/train/*/weights/best.pt)")
+    p.add_argument("--weights", default=None, help="checkpoint to evaluate (default: best.pt of the most recently finished run under runs/train/)")
     p.add_argument("--data", default=str(DATASET_YAML))
     p.add_argument("--task", default="test", choices=["val", "test"], help="which split to score (default: test)")
     p.add_argument("--imgsz", type=int, default=640)

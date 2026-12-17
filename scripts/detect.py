@@ -3,13 +3,14 @@
 
 Examples
 --------
-    python scripts/detect.py                                         # latest best.pt on the test images
+    python scripts/detect.py                                         # best.pt of the newest finished run, on the test images
     python scripts/detect.py --source path/to/photo.png --conf-thres 0.4
     python scripts/detect.py --source 0                              # webcam
     python scripts/detect.py --source tcp://127.0.0.1:8888           # e.g. a Raspberry Pi camera stream
     python scripts/detect.py -- --save-txt --save-conf               # extra YOLOv5 detect.py flags
 
-With no ``--weights`` the newest ``runs/train/*/weights/best.pt`` is used.
+With no ``--weights``, best.pt of the most recently *finished* run in runs/train/ is used
+(see scripts/_common.py: finished_runs); the chosen run and file are printed.
 Annotated outputs land in ``runs/detect/<name>/``.
 """
 
@@ -23,7 +24,7 @@ from _common import DATASET_DIR, DATASET_YAML, RUNS_DIR, prepare_data_yaml, reso
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--weights", default=None, help="checkpoint (default: latest runs/train/*/weights/best.pt)")
+    p.add_argument("--weights", default=None, help="checkpoint (default: best.pt of the most recently finished run under runs/train/)")
     p.add_argument("--source", default=str(DATASET_DIR / "images" / "test"),
                    help="file, folder, glob, URL, stream or webcam index (default: test images)")
     p.add_argument("--imgsz", type=int, default=640)
