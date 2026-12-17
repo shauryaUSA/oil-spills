@@ -1,0 +1,28 @@
+# Runtime dependencies for the YOLOv5 submodule (pinned to ultralytics/yolov5@84ec8b5, Nov 2023)
+# plus this repo's scripts. Tested with Python 3.12 on Windows (CPU).
+#
+# torch is held below 2.6 on purpose: torch 2.6 changed torch.load() to default to
+# weights_only=True, which the pinned YOLOv5 commit does not handle when loading
+# checkpoints such as yolov5s.pt.
+#
+# For a CUDA build, install torch/torchvision from https://pytorch.org first
+# (e.g. --index-url https://download.pytorch.org/whl/cu121), then this file.
+torch==2.5.1
+torchvision==0.20.1
+numpy>=1.23,<2.0
+opencv-python>=4.8,<5
+Pillow>=10.0.1
+PyYAML>=6.0
+matplotlib>=3.7
+pandas>=2.0
+seaborn>=0.12
+scipy>=1.10
+tqdm>=4.64
+psutil
+requests>=2.31
+gitpython>=3.1.30
+thop>=0.1.1
+setuptools>=65.5.1,<81  # YOLOv5@84ec8b5 imports pkg_resources, removed in setuptools 81
+# YOLOv5 imports a few helpers (plotting, checks) from the ultralytics package;
+# keep it on the 8.0.x line that matched the pinned YOLOv5 commit.
+ultralytics==8.0.207

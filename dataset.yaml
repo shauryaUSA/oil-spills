@@ -1,9 +1,17 @@
-train: C:\Users\admin\OneDrive\Documents\GitHub\Other\biotech-oil-spills-2023\datasets\Oil Spills Dataset\images\train
-val: C:\Users\admin\OneDrive\Documents\GitHub\Other\biotech-oil-spills-2023\datasets\Oil Spills Dataset\images\val
-test: C:\Users\admin\OneDrive\Documents\GitHub\Other\biotech-oil-spills-2023\datasets\Oil Spills Dataset\images\test
+# YOLOv5 dataset config for the Oil Spills Dataset.
+#
+# `path` is resolved by YOLOv5 relative to the yolov5/ submodule directory, so
+# "../datasets/..." points at this repo's datasets/ folder on any OS. The
+# train/val/test entries are relative to `path`; label files are found by
+# swapping /images/ for /labels/ in each image path.
+path: ../datasets/Oil Spills Dataset
+train: images/train  # 165 images
+val: images/val      # 22 images
+test: images/test    # 20 images
 
 # number of classes
 nc: 1
 
 # class names
-names: ["Oil spill"]
+names:
+  0: Oil spill
