@@ -1,33 +1,60 @@
 #!/usr/bin/env python
-"""Integrity checks for the Oil Spills Dataset.
+"""Integrity checks for the Oil Spills Dataset. Reports problems; never edits data.
 
-Checks, and reports every problem it finds (it never edits the data):
-  1. train/val/test image sets do not overlap, by file name and by SHA-256 content hash
-     (also flags duplicate images *within* a split).
-  2. every image has a label file; every label file has an image (orphans are reported).
-  3. every label row is valid YOLO format: 5 fields, integer class id in range(nc),
-     cx/cy/w/h are numbers in [0, 1], w and h > 0.
-  4. obj.names, dataset.yaml (nc / names) and the class ids used in labels all agree.
+ERRORs (any one makes the exit code 1):
+  * label file without a matching image (an orphan, usually filed under the wrong split)
+  * image without a label file, unless listed in ALLOW_UNLABELLED
+  * label row not valid YOLO: 5 fields, integer class id in range(nc), numeric
+    cx/cy/w/h, w > 0 and h > 0, and the whole box (cx +/- w/2, cy +/- h/2) inside [0, 1]
+  * the same image content (SHA-256) or file name in two different splits
+  * a cross-split near-duplicate: dHash Hamming distance <= DHASH_MAX (see below)
+  * a pair from KNOWN_NEAR_DUPLICATES (manually confirmed; the hashes cannot catch them)
+    with its members in different splits
+  * obj.names / dataset.yaml names / nc / yolov5.yaml nc disagree
 
-Exit code is 0 only if there are no ERRORs. WARNs (e.g. images without a label file,
-which YOLOv5 treats as background images) do not fail the check.
+WARNs (reported, exit code unaffected):
+  * exact or near-duplicates *within* one split (they inflate that split but do not leak)
 
-Usage:  python verification/check_dataset.py
+Near-duplicate threshold: a 64-bit difference hash (dHash, 9x8 grayscale) is computed
+for each whole image. In December 2026 every cross-split pair at distance <= 3 was
+confirmed by eye to be the same photo. The closest pairs that are *not* the same photo
+were at distances 7 and 9. DHASH_MAX = 6 sits between those. aHash distance is
+printed alongside dHash for context. Whole-image hashes miss duplicates that are
+cropped differently, hence KNOWN_NEAR_DUPLICATES.
+
+Usage:
+    python verification/check_dataset.py                      # the dataset in this checkout
+    python verification/check_dataset.py --data-root DIR      # another copy of the same layout
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import os
 import sys
+import warnings
 from collections import defaultdict
 from pathlib import Path
 
 import yaml
+from PIL import Image
 
 REPO = Path(os.path.abspath(__file__)).parents[1]
 DATA_YAML = REPO / "dataset.yaml"
 IMG_EXT = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}
+SPLITS = ("train", "val", "test")
+EPS = 1e-6           # float tolerance for the [0, 1] box-bounds check
+DHASH_MAX = 6        # cross-split near-duplicate threshold (Hamming distance, 64 bits)
+
+# Images deliberately kept without a label file (YOLOv5 would treat them as background).
+# Keep empty unless there is a documented reason; use an empty .txt for real background images.
+ALLOW_UNLABELLED: set[str] = set()
+
+# Same photo, different crop/scale: confirmed by eye, not detectable with whole-image hashes.
+KNOWN_NEAR_DUPLICATES: list[tuple[str, str]] = [
+    ("Screenshot 2023-11-06 210025", "Screenshot 2023-11-06 205306"),
+]
 
 errors: list[str] = []
 warns: list[str] = []
@@ -43,36 +70,58 @@ def warn(msg: str) -> None:
     print("WARN: ", msg)
 
 
-def sha256(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+def _gray(p: Path, size: tuple[int, int]) -> list[int]:
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return list(Image.open(p).convert("L").resize(size, Image.LANCZOS).getdata())
+
+
+def dhash(p: Path) -> int:
+    px = _gray(p, (9, 8))
+    bits = (px[r * 9 + c + 1] > px[r * 9 + c] for r in range(8) for c in range(8))
+    return sum(1 << i for i, b in enumerate(bits) if b)
+
+
+def ahash(p: Path) -> int:
+    px = _gray(p, (8, 8))
+    m = sum(px) / 64
+    return sum(1 << i for i, v in enumerate(px) if v > m)
+
+
+def ham(a: int, b: int) -> int:
+    return bin(a ^ b).count("1")
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data-root", help="dataset folder to check (default: the `path` in dataset.yaml)")
+    args = ap.parse_args()
+
     cfg = yaml.safe_load(DATA_YAML.read_text(encoding="utf-8"))
-    # dataset.yaml's path is relative to yolov5/ (YOLOv5's convention); compute it without needing the submodule
-    root = Path(os.path.normpath(REPO / "yolov5" / cfg["path"]))
-    print(f"dataset.yaml: {DATA_YAML.relative_to(REPO)}")
-    print(f"dataset root: {root.relative_to(REPO)}")
+    # dataset.yaml's `path` is relative to yolov5/ (YOLOv5's convention)
+    root = Path(args.data_root) if args.data_root else Path(os.path.normpath(REPO / "yolov5" / cfg["path"]))
+    try:
+        shown = root.relative_to(REPO)
+    except ValueError:
+        shown = f"<external copy>/{root.name}"
+    print(f"dataset root: {shown}")
     if not root.is_dir():
         err(f"dataset root does not exist: {root}")
         return 1
 
-    # ---- 4. class-name agreement -------------------------------------------------
-    nc = cfg.get("nc")
+    # ---- class-name agreement ---------------------------------------------------------
     names = cfg.get("names")
     names_list = [names[k] for k in sorted(names)] if isinstance(names, dict) else list(names)
+    nc = cfg.get("nc", len(names_list))
     print(f"dataset.yaml nc={nc} names={names_list}")
-    if nc is not None and nc != len(names_list):
+    if nc != len(names_list):
         err(f"dataset.yaml nc={nc} but {len(names_list)} names")
-    nc = len(names_list)
     obj_names = root / "obj.names"
     if obj_names.exists():
         on = [l.strip() for l in obj_names.read_text(encoding="utf-8").splitlines() if l.strip()]
         print(f"obj.names: {on}")
         if on != names_list:
             err(f"obj.names {on} != dataset.yaml names {names_list}")
-    else:
-        warn("obj.names not found")
     model_yaml = REPO / "yolov5.yaml"
     if model_yaml.exists():
         mnc = yaml.safe_load(model_yaml.read_text(encoding="utf-8")).get("nc")
@@ -80,34 +129,28 @@ def main() -> int:
         if mnc != nc:
             err(f"yolov5.yaml nc={mnc} != dataset nc={nc}")
 
-    # ---- per split ----------------------------------------------------------------
-    split_names: dict[str, set[str]] = {}
-    split_hashes: dict[str, dict[str, str]] = {}
+    # ---- per split: pairing and label format ---------------------------------------------
+    images: dict[tuple[str, str], Path] = {}   # (split, stem) -> path
     class_counts: dict[int, int] = defaultdict(int)
+    rows_out = []
     print()
-    print(f"{'split':<6} {'images':>6} {'labelled':>8} {'w/ boxes':>8} {'backgr.':>7} {'boxes':>5} {'no-label':>8} {'orphan-lbl':>10}")
-    for split in ("train", "val", "test"):
+    for split in SPLITS:
         img_dir = root / cfg[split]
         # YOLOv5 rule: labels live where the image path has /images/ swapped for /labels/
         lbl_dir = root / Path(cfg[split]).as_posix().replace("images", "labels", 1)
-        imgs = sorted(p for p in img_dir.iterdir() if p.suffix.lower() in IMG_EXT)
-        lbls = {p.stem: p for p in lbl_dir.glob("*.txt")}
-        split_names[split] = {p.name for p in imgs}
-        hashes: dict[str, str] = {}
-        n_lab = n_pos = n_bg = n_box = n_missing = 0
+        imgs = sorted(p for p in img_dir.iterdir() if p.suffix.lower() in IMG_EXT) if img_dir.is_dir() else []
+        lbls = {p.stem: p for p in lbl_dir.glob("*.txt")} if lbl_dir.is_dir() else {}
+        n_pos = n_bg = n_box = n_missing = 0
         for im in imgs:
-            h = sha256(im)
-            if h in hashes.values():
-                dup = [k for k, v in hashes.items() if v == h][0]
-                warn(f"[{split}] duplicate image content within split: '{im.name}' == '{dup}'")
-            hashes[im.name] = h
+            images[(split, im.stem)] = im
             lb = lbls.get(im.stem)
             if lb is None:
                 n_missing += 1
-                n_bg += 1
-                warn(f"[{split}] no label file for '{im.name}' (YOLOv5 treats it as a background image)")
+                if im.name in ALLOW_UNLABELLED:
+                    warn(f"[{split}] no label file for '{im.name}' (allow-listed)")
+                else:
+                    err(f"[{split}] no label file for '{im.name}'")
                 continue
-            n_lab += 1
             rows = [r for r in lb.read_text(encoding="utf-8").splitlines() if r.strip()]
             if not rows:
                 n_bg += 1
@@ -134,37 +177,65 @@ def main() -> int:
                 except ValueError:
                     err(f"{where}: non-numeric coordinates: {r!r}")
                     continue
-                for name, v in (("cx", cx), ("cy", cy), ("w", w), ("h", h)):
-                    if not 0.0 <= v <= 1.0:
-                        err(f"{where}: {name}={v} outside [0, 1]")
                 if w <= 0 or h <= 0:
                     err(f"{where}: non-positive box size w={w} h={h}")
+                x0, x1, y0, y1 = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
+                if min(x0, y0) < -EPS or max(x1, y1) > 1 + EPS:
+                    err(f"{where}: box [{x0:.4f},{y0:.4f},{x1:.4f},{y1:.4f}] extends outside [0, 1]")
                 n_box += 1
         orphans = sorted(set(lbls) - {p.stem for p in imgs})
         for o in orphans:
-            warn(f"[{split}] label file without an image: '{o}.txt'")
-        split_hashes[split] = hashes
-        print(f"{split:<6} {len(imgs):>6} {n_lab:>8} {n_pos:>8} {n_bg:>7} {n_box:>5} {n_missing:>8} {len(orphans):>10}")
+            err(f"[{split}] label file without an image: '{o}.txt'")
+        rows_out.append((split, len(imgs), n_pos, n_bg, n_box, n_missing, len(orphans)))
 
-    # ---- 1. overlap between splits ------------------------------------------------
     print()
-    splits = list(split_names)
-    for i, a in enumerate(splits):
-        for b in splits[i + 1:]:
-            by_name = split_names[a] & split_names[b]
-            ha = {v: k for k, v in split_hashes[a].items()}
-            by_hash = [(ha[h], k) for k, h in split_hashes[b].items() if h in ha]
-            print(f"overlap {a}/{b}: by filename={len(by_name)}, by SHA-256={len(by_hash)}")
-            for n in sorted(by_name):
-                err(f"same filename in {a} and {b}: '{n}'")
-            for x, y in by_hash:
-                err(f"identical image content in {a} ('{x}') and {b} ('{y}')")
+    print(f"{'split':<6} {'images':>6} {'w/ boxes':>8} {'backgr.':>7} {'boxes':>5} {'no-label':>8} {'orphan-lbl':>10}")
+    for row in rows_out:
+        print(f"{row[0]:<6} {row[1]:>6} {row[2]:>8} {row[3]:>7} {row[4]:>5} {row[5]:>8} {row[6]:>10}")
+    tot = [sum(r[i] for r in rows_out) for i in range(1, 7)]
+    print(f"{'total':<6} {tot[0]:>6} {tot[1]:>8} {tot[2]:>7} {tot[3]:>5} {tot[4]:>8} {tot[5]:>10}")
+
+    # ---- duplicates: exact (SHA-256), names, near (dHash) ------------------------------------
+    print()
+    sha = {k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in images.items()}
+    dh = {k: dhash(p) for k, p in images.items()}
+    ah = {k: ahash(p) for k, p in images.items()}
+    keys = sorted(images)
+    n_exact = n_near = n_name = 0
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            cross = a[0] != b[0]
+            if cross and a[1] == b[1]:
+                n_name += 1
+                err(f"same file name in {a[0]} and {b[0]}: '{a[1]}'")
+            if sha[a] == sha[b]:
+                if cross:
+                    n_exact += 1
+                    err(f"identical image bytes: {a[0]}/'{a[1]}' == {b[0]}/'{b[1]}'")
+                else:
+                    warn(f"identical image bytes within {a[0]}: '{a[1]}' == '{b[1]}'")
+                continue
+            d = ham(dh[a], dh[b])
+            if d <= DHASH_MAX:
+                msg = (f"near-duplicate (dHash {d}, aHash {ham(ah[a], ah[b])}): "
+                       f"{a[0]}/'{a[1]}' ~ {b[0]}/'{b[1]}'")
+                if cross:
+                    n_near += 1
+                    err(msg)
+                else:
+                    warn(msg + " (same split)")
+    stem_split = {stem: split for split, stem in keys}
+    n_known = 0
+    for x, y in KNOWN_NEAR_DUPLICATES:
+        sx, sy = stem_split.get(x), stem_split.get(y)
+        if sx and sy and sx != sy:
+            n_known += 1
+            err(f"known near-duplicate pair split across sets: {sx}/'{x}' ~ {sy}/'{y}'")
+    print(f"cross-split: same file name={n_name}, identical bytes={n_exact}, "
+          f"near-duplicates (dHash<={DHASH_MAX})={n_near}, known pairs split={n_known}")
 
     print()
     print(f"class ids used in labels: {dict(sorted(class_counts.items()))} (names: {names_list})")
-    unused = [i for i in range(nc) if i not in class_counts]
-    if unused:
-        warn(f"classes never used in labels: {unused}")
     print()
     print(f"RESULT: {len(errors)} error(s), {len(warns)} warning(s) -> {'FAIL' if errors else 'PASS'}")
     return 1 if errors else 0
