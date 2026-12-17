@@ -1,6 +1,6 @@
 # command: python verification/check_dataset.py
 # exit code: 0
-# finished: 2026-12-17T02:10:13
+# finished: 2026-12-17T02:14:26
 # log cleaning: paths -> <repo>/<home>, ANSI colours and progress-bar redraws removed, 0 repeated environment-warning lines dropped (see NOISE in run_smoke.py)
 
 dataset root: datasets\Oil Spills Dataset
@@ -27,6 +27,10 @@ WARN:  near-duplicate (dHash 0, aHash 0): train/'Screenshot 2023-11-06 205549' ~
 WARN:  near-duplicate (dHash 4, aHash 29): train/'Screenshot 2023-11-06 205621' ~ train/'Screenshot 2023-11-06 210135' (same split)
 WARN:  near-duplicate (dHash 2, aHash 5): train/'Screenshot 2023-11-06 205820' ~ train/'Screenshot 2023-11-06 205843' (same split)
 cross-split: same file name=0, identical bytes=0, near-duplicates (dHash<=6)=0, known pairs split=0
+
+capture date (from file name) x content, all splits:
+  2023-11-05: 109 images (train/spill=83, val/spill=17, test/spill=8, test/background=1)
+  2023-11-06: 92 images (train/background=76, val/background=5, test/background=11)
 
 class ids used in labels: {0: 111} (names: ['Oil spill'])
 

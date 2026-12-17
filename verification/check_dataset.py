@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import re
 import sys
 import warnings
 from collections import defaultdict
@@ -233,6 +234,20 @@ def main() -> int:
             err(f"known near-duplicate pair split across sets: {sx}/'{x}' ~ {sy}/'{y}'")
     print(f"cross-split: same file name={n_name}, identical bytes={n_exact}, "
           f"near-duplicates (dHash<={DHASH_MAX})={n_near}, known pairs split={n_known}")
+
+    # ---- capture date (from "Screenshot YYYY-MM-DD ..." file names) vs. label --------------
+    print()
+    print("capture date (from file name) x content, all splits:")
+    by_date: dict[tuple[str, str, str], int] = defaultdict(int)
+    for (split, stem), p in images.items():
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", stem)
+        lb = root / Path(cfg[split]).as_posix().replace("images", "labels", 1) / f"{stem}.txt"
+        kind = ("spill" if lb.read_text(encoding="utf-8").strip() else "background") if lb.exists() else "no label"
+        by_date[(m.group(1) if m else "unknown", split, kind)] += 1
+    for date in sorted({k[0] for k in by_date}):
+        parts = ", ".join(f"{s}/{k}={by_date[(date, s, k)]}" for s in SPLITS
+                          for k in ("spill", "background", "no label") if by_date.get((date, s, k)))
+        print(f"  {date}: {sum(v for k, v in by_date.items() if k[0] == date)} images ({parts})")
 
     print()
     print(f"class ids used in labels: {dict(sorted(class_counts.items()))} (names: {names_list})")
