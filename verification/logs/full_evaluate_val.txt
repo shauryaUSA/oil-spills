@@ -1,0 +1,19 @@
+# command: python scripts/evaluate.py --task val --weights <repo>\runs\train\cpu_full\weights\best.pt --imgsz 320 --device cpu --name cpu_full_val
+# exit code: 0
+# finished: 2026-12-17T03:02:34
+# log cleaning: paths -> <repo>/<home>, ANSI colours and progress-bar redraws removed, 12 repeated environment-warning lines dropped (see NOISE in run_smoke.py)
+
+[info] weights: <repo>\runs\train\cpu_full\weights\best.pt (mtime 2026-12-17T02:54:37)
+[run] <repo>\.venv\Scripts\python.exe <repo>\yolov5\val.py --weights <repo>\runs\train\cpu_full\weights\best.pt --data <repo>\runs\.data\dataset.yaml --task val --imgsz 320 --batch-size 16 --conf-thres 0.001 --iou-thres 0.6 --workers 2 --project <repo>\runs\val --name cpu_full_val --verbose --device cpu
+val: data=<repo>\runs\.data\dataset.yaml, weights=['<repo>\\runs\\train\\cpu_full\\weights\\best.pt'], batch_size=16, imgsz=320, conf_thres=0.001, iou_thres=0.6, max_det=300, task=val, device=cpu, workers=2, single_cls=False, augment=False, verbose=True, save_txt=False, save_hybrid=False, save_conf=False, save_json=False, project=<repo>\runs\val, name=cpu_full_val, exist_ok=False, half=False, dnn=False
+YOLOv5  2026-12-16 Python-3.12.16 torch-2.5.1+cpu CPU
+
+<repo>\yolov5\models\experimental.py:79: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(attempt_download(w), map_location='cpu')  # load
+Fusing layers... 
+YOLOv5 summary: 157 layers, 7012822 parameters, 0 gradients, 15.8 GFLOPs
+val: Scanning <repo>\datasets\Oil Spills Dataset\labels\val.cache... 22 images, 5 backgrounds, 0 corrupt: 100%|██████████| 22/22 [00:00<?, ?it/s]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 2/2 [00:02<00:00,  1.28s/it]
+                   all         22         17      0.993      0.765      0.939      0.602
+Speed: 0.7ms pre-process, 89.0ms inference, 3.2ms NMS per image at shape (16, 3, 320, 320)
+Results saved to <repo>\runs\val\cpu_full_val

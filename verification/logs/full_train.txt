@@ -1,0 +1,228 @@
+# command: python scripts/train.py --epochs 30 --imgsz 320 --batch-size 16 --device cpu --name cpu_full -- --patience 10
+# exit code: 0
+# finished: 2026-12-17T02:54:50
+# log cleaning: paths -> <repo>/<home>, ANSI colours and progress-bar redraws removed, 692 repeated environment-warning lines dropped (see NOISE in run_smoke.py)
+
+[run] <repo>\.venv\Scripts\python.exe <repo>\yolov5\train.py --data <repo>\runs\.data\dataset.yaml --cfg <repo>\yolov5.yaml --weights <repo>\yolov5s.pt --hyp <repo>\yolov5\data\hyps\hyp.scratch-low.yaml --epochs 30 --batch-size 16 --imgsz 320 --workers 2 --project <repo>\runs\train --name cpu_full --device cpu --patience 10
+train: weights=<repo>\yolov5s.pt, cfg=<repo>\yolov5.yaml, data=<repo>\runs\.data\dataset.yaml, hyp=<repo>\yolov5\data\hyps\hyp.scratch-low.yaml, epochs=30, batch_size=16, imgsz=320, rect=False, resume=False, nosave=False, noval=False, noautoanchor=False, noplots=False, evolve=None, bucket=, cache=None, image_weights=False, device=cpu, multi_scale=False, single_cls=False, optimizer=SGD, sync_bn=False, workers=2, project=<repo>\runs\train, name=cpu_full, exist_ok=False, quad=False, cos_lr=False, label_smoothing=0.0, patience=10, freeze=[0], save_period=-1, seed=0, local_rank=-1, entity=None, upload_dataset=False, bbox_interval=-1, artifact_alias=latest
+github:  YOLOv5 is out of date by 1 commit. Use 'git pull' or 'git clone https://github.com/ultralytics/yolov5' to update.
+YOLOv5  2026-12-16 Python-3.12.16 torch-2.5.1+cpu CPU
+
+hyperparameters: lr0=0.01, lrf=0.01, momentum=0.937, weight_decay=0.0005, warmup_epochs=3.0, warmup_momentum=0.8, warmup_bias_lr=0.1, box=0.05, cls=0.5, cls_pw=1.0, obj=1.0, obj_pw=1.0, iou_t=0.2, anchor_t=4.0, fl_gamma=0.0, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, degrees=0.0, translate=0.1, scale=0.5, shear=0.0, perspective=0.0, flipud=0.0, fliplr=0.5, mosaic=1.0, mixup=0.0, copy_paste=0.0
+Comet: run 'pip install comet_ml' to automatically track and visualize YOLOv5  runs in Comet
+TensorBoard: Start with 'tensorboard --logdir <repo>\runs\train', view at http://localhost:6006/
+<repo>\yolov5\train.py:129: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(weights, map_location='cpu')  # load checkpoint to CPU to avoid CUDA memory leak
+
+                 from  n    params  module                                  arguments                     
+  0                -1  1      3520  models.common.Conv                      [3, 32, 6, 2, 2]              
+  1                -1  1     18560  models.common.Conv                      [32, 64, 3, 2]                
+  2                -1  1     18816  models.common.C3                        [64, 64, 1]                   
+  3                -1  1     73984  models.common.Conv                      [64, 128, 3, 2]               
+  4                -1  2    115712  models.common.C3                        [128, 128, 2]                 
+  5                -1  1    295424  models.common.Conv                      [128, 256, 3, 2]              
+  6                -1  3    625152  models.common.C3                        [256, 256, 3]                 
+  7                -1  1   1180672  models.common.Conv                      [256, 512, 3, 2]              
+  8                -1  1   1182720  models.common.C3                        [512, 512, 1]                 
+  9                -1  1    656896  models.common.SPPF                      [512, 512, 5]                 
+ 10                -1  1    131584  models.common.Conv                      [512, 256, 1, 1]              
+ 11                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 12           [-1, 6]  1         0  models.common.Concat                    [1]                           
+ 13                -1  1    361984  models.common.C3                        [512, 256, 1, False]          
+ 14                -1  1     33024  models.common.Conv                      [256, 128, 1, 1]              
+ 15                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 16           [-1, 4]  1         0  models.common.Concat                    [1]                           
+ 17                -1  1     90880  models.common.C3                        [256, 128, 1, False]          
+ 18                -1  1    147712  models.common.Conv                      [128, 128, 3, 2]              
+ 19          [-1, 14]  1         0  models.common.Concat                    [1]                           
+ 20                -1  1    296448  models.common.C3                        [256, 256, 1, False]          
+ 21                -1  1    590336  models.common.Conv                      [256, 256, 3, 2]              
+ 22          [-1, 10]  1         0  models.common.Concat                    [1]                           
+ 23                -1  1   1182720  models.common.C3                        [512, 512, 1, False]          
+ 24      [17, 20, 23]  1     16182  models.yolo.Detect                      [1, [[10, 13, 16, 30, 33, 23], [30, 61, 62, 45, 59, 119], [116, 90, 156, 198, 373, 326]], [128, 256, 512]]
+YOLOv5 summary: 214 layers, 7022326 parameters, 7022326 gradients, 15.9 GFLOPs
+
+Transferred 342/349 items from <repo>\yolov5s.pt
+optimizer: SGD(lr=0.01) with parameter groups 57 weight(decay=0.0), 60 weight(decay=0.0005), 60 bias
+requirements: <repo>\yolov5\requirements.txt not found, check failed.
+train: Scanning <repo>\datasets\Oil Spills Dataset\labels\train... 159 images, 76 backgrounds, 0 corrupt: 100%|██████████| 159/159 [02:58<00:00,  1.12s/it]
+train: New cache created: <repo>\datasets\Oil Spills Dataset\labels\train.cache
+val: Scanning <repo>\datasets\Oil Spills Dataset\labels\val... 22 images, 5 backgrounds, 0 corrupt: 100%|██████████| 22/22 [02:20<00:00,  6.41s/it]
+val: New cache created: <repo>\datasets\Oil Spills Dataset\labels\val.cache
+
+AutoAnchor: 3.52 anchors/target, 1.000 Best Possible Recall (BPR). Current anchors are a good fit to dataset 
+Plotting labels to <repo>\runs\train\cpu_full\labels.jpg... 
+<repo>\yolov5\train.py:261: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=amp)
+Image sizes 320 train, 320 val
+Using 2 dataloader workers
+Logging results to <repo>\runs\train\cpu_full
+Starting training for 30 epochs...
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+       0/29         0G     0.1213     0.0116          0         25        320: 100%|██████████| 10/10 [00:38<00:00,  3.82s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95:   0%|          | 0/1 [00:00<?, ?it/s]WARNING  NMS time limit 1.600s exceeded
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:03<00:00,  3.75s/it]
+                   all         22         17    0.00381      0.706      0.014    0.00579
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+       1/29         0G     0.1094    0.01353          0         24        320: 100%|██████████| 10/10 [01:32<00:00,  9.20s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95:   0%|          | 0/1 [00:00<?, ?it/s]WARNING  NMS time limit 1.600s exceeded
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:05<00:00,  5.34s/it]
+                   all         22         17    0.00405      0.471     0.0381     0.0187
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+       2/29         0G    0.08775    0.01583          0         28        320: 100%|██████████| 10/10 [01:21<00:00,  8.19s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95:   0%|          | 0/1 [00:00<?, ?it/s]WARNING  NMS time limit 1.600s exceeded
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:03<00:00,  3.75s/it]
+                   all         22         17    0.00389      0.824     0.0535     0.0241
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+       3/29         0G    0.07903     0.0168          0         22        320: 100%|██████████| 10/10 [00:38<00:00,  3.86s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:02<00:00,  2.68s/it]
+                   all         22         17    0.00263          1      0.138     0.0481
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+       4/29         0G    0.07197    0.01639          0         22        320: 100%|██████████| 10/10 [00:31<00:00,  3.20s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:02<00:00,  2.04s/it]
+                   all         22         17      0.203      0.706      0.235      0.115
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+       5/29         0G    0.06694    0.01672          0         23        320: 100%|██████████| 10/10 [00:35<00:00,  3.53s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:02<00:00,  2.07s/it]
+                   all         22         17       0.24      0.412      0.218      0.132
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+       6/29         0G    0.06048    0.01702          0         21        320: 100%|██████████| 10/10 [00:41<00:00,  4.17s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.91s/it]
+                   all         22         17      0.283      0.706      0.302      0.172
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+       7/29         0G    0.05796    0.01729          0         27        320: 100%|██████████| 10/10 [00:45<00:00,  4.58s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:02<00:00,  2.99s/it]
+                   all         22         17       0.31      0.529      0.416      0.253
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+       8/29         0G    0.06227     0.0162          0         22        320: 100%|██████████| 10/10 [01:26<00:00,  8.69s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:04<00:00,  4.14s/it]
+                   all         22         17      0.272      0.588      0.385      0.206
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+       9/29         0G    0.05853    0.01572          0         29        320: 100%|██████████| 10/10 [01:31<00:00,  9.15s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:02<00:00,  2.23s/it]
+                   all         22         17      0.277      0.473      0.363      0.197
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      10/29         0G    0.05337    0.01543          0         21        320: 100%|██████████| 10/10 [00:42<00:00,  4.24s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.83s/it]
+                   all         22         17       0.25      0.353      0.363      0.177
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      11/29         0G     0.0539      0.015          0         19        320: 100%|██████████| 10/10 [00:37<00:00,  3.79s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.70s/it]
+                   all         22         17      0.641      0.412      0.551      0.231
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      12/29         0G    0.04826    0.01504          0         14        320: 100%|██████████| 10/10 [00:36<00:00,  3.63s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:02<00:00,  2.07s/it]
+                   all         22         17      0.605      0.542      0.523       0.22
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      13/29         0G     0.0508    0.01634          0         25        320: 100%|██████████| 10/10 [00:34<00:00,  3.43s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:02<00:00,  2.37s/it]
+                   all         22         17       0.77      0.647      0.641      0.329
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      14/29         0G    0.04433    0.01515          0         19        320: 100%|██████████| 10/10 [00:45<00:00,  4.57s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.73s/it]
+                   all         22         17      0.743      0.706      0.691      0.352
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      15/29         0G    0.04583    0.01516          0         27        320: 100%|██████████| 10/10 [00:35<00:00,  3.60s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:03<00:00,  3.19s/it]
+                   all         22         17      0.639      0.647      0.686      0.375
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      16/29         0G     0.0461    0.01442          0         19        320: 100%|██████████| 10/10 [00:36<00:00,  3.65s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.44s/it]
+                   all         22         17      0.807      0.706      0.752      0.428
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      17/29         0G    0.04202    0.01503          0         18        320: 100%|██████████| 10/10 [00:28<00:00,  2.87s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.92s/it]
+                   all         22         17      0.705      0.765      0.699      0.398
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      18/29         0G    0.04578    0.01421          0         15        320: 100%|██████████| 10/10 [00:37<00:00,  3.73s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.81s/it]
+                   all         22         17       0.79      0.765      0.745       0.46
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      19/29         0G    0.04334    0.01403          0         25        320: 100%|██████████| 10/10 [00:42<00:00,  4.23s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:02<00:00,  2.69s/it]
+                   all         22         17      0.849      0.765      0.829      0.542
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      20/29         0G    0.03982    0.01453          0         31        320: 100%|██████████| 10/10 [01:19<00:00,  8.00s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:05<00:00,  5.04s/it]
+                   all         22         17      0.859      0.717      0.869      0.551
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      21/29         0G    0.04032    0.01407          0         27        320: 100%|██████████| 10/10 [00:54<00:00,  5.43s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.61s/it]
+                   all         22         17      0.953      0.765      0.873      0.559
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      22/29         0G    0.04184    0.01302          0         21        320: 100%|██████████| 10/10 [00:48<00:00,  4.83s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:02<00:00,  2.26s/it]
+                   all         22         17      0.862      0.733      0.834      0.547
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      23/29         0G    0.04271    0.01348          0         21        320: 100%|██████████| 10/10 [00:57<00:00,  5.70s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:02<00:00,  2.16s/it]
+                   all         22         17      0.863      0.765      0.862      0.602
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      24/29         0G    0.03531    0.01305          0         23        320: 100%|██████████| 10/10 [00:31<00:00,  3.17s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.69s/it]
+                   all         22         17      0.883      0.706       0.88      0.577
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      25/29         0G    0.03449    0.01255          0         24        320: 100%|██████████| 10/10 [00:28<00:00,  2.88s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.75s/it]
+                   all         22         17      0.975      0.765      0.919      0.578
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      26/29         0G    0.03635    0.01195          0         20        320: 100%|██████████| 10/10 [00:28<00:00,  2.80s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.44s/it]
+                   all         22         17      0.971      0.765      0.921      0.582
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      27/29         0G    0.03302     0.0121          0         24        320: 100%|██████████| 10/10 [00:30<00:00,  3.06s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:02<00:00,  2.60s/it]
+                   all         22         17      0.982      0.765      0.925      0.596
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      28/29         0G    0.03092    0.01215          0         23        320: 100%|██████████| 10/10 [00:31<00:00,  3.11s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.35s/it]
+                   all         22         17      0.984      0.765      0.925      0.596
+
+      Epoch    GPU_mem   box_loss   obj_loss   cls_loss  Instances       Size
+      29/29         0G    0.03202    0.01334          0         24        320: 100%|██████████| 10/10 [00:41<00:00,  4.10s/it]
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.84s/it]
+                   all         22         17      0.931       0.79      0.935      0.609
+
+30 epochs completed in 0.417 hours.
+<repo>\yolov5\utils\general.py:981: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  x = torch.load(f, map_location=torch.device('cpu'))
+Optimizer stripped from <repo>\runs\train\cpu_full\weights\last.pt, 14.3MB
+Optimizer stripped from <repo>\runs\train\cpu_full\weights\best.pt, 14.3MB
+
+Validating <repo>\runs\train\cpu_full\weights\best.pt...
+<repo>\yolov5\models\experimental.py:79: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(attempt_download(w), map_location='cpu')  # load
+Fusing layers... 
+YOLOv5 summary: 157 layers, 7012822 parameters, 0 gradients, 15.8 GFLOPs
+                 Class     Images  Instances          P          R      mAP50   mAP50-95: 100%|██████████| 1/1 [00:01<00:00,  1.53s/it]
+                   all         22         17       0.93      0.785      0.935      0.609
+Results saved to <repo>\runs\train\cpu_full

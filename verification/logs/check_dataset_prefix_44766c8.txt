@@ -1,0 +1,45 @@
+# command: python verification/check_dataset.py --data-root <tmp>\ds_prefix\datasets\Oil Spills Dataset
+# exit code: 1
+# finished: 2026-12-17T02:13:57
+# log cleaning: paths -> <repo>/<home>, ANSI colours and progress-bar redraws removed, 0 repeated environment-warning lines dropped (see NOISE in run_smoke.py)
+
+dataset root: <external copy>/Oil Spills Dataset
+dataset.yaml nc=1 names=['Oil spill']
+obj.names: ['Oil spill']
+yolov5.yaml nc=1
+
+ERROR: [train] no label file for 'Screenshot 2023-11-05 110208.png'
+ERROR: [train] no label file for 'Screenshot 2023-11-05 110216.png'
+
+split  images w/ boxes backgr. boxes no-label orphan-lbl
+train     165       83      80    86        2          0
+val        22       17       5    17        0          0
+test       20        8      12     8        0          0
+total     207      108      97   111        2          0
+
+ERROR: near-duplicate (dHash 3, aHash 5): test/'Screenshot 2023-11-05 105005' ~ train/'Screenshot 2023-11-05 104915'
+ERROR: near-duplicate (dHash 2, aHash 0): test/'Screenshot 2023-11-06 204518' ~ train/'Screenshot 2023-11-06 205749'
+ERROR: near-duplicate (dHash 0, aHash 1): test/'Screenshot 2023-11-06 204937' ~ train/'Screenshot 2023-11-06 205854'
+WARN:  near-duplicate (dHash 4, aHash 9): train/'Screenshot 2023-11-05 103907' ~ train/'Screenshot 2023-11-05 110208' (same split)
+WARN:  near-duplicate (dHash 4, aHash 12): train/'Screenshot 2023-11-05 103907' ~ train/'Screenshot 2023-11-05 110216' (same split)
+WARN:  near-duplicate (dHash 0, aHash 4): train/'Screenshot 2023-11-06 204754' ~ train/'Screenshot 2023-11-06 205811' (same split)
+WARN:  near-duplicate (dHash 2, aHash 0): train/'Screenshot 2023-11-06 204845' ~ train/'Screenshot 2023-11-06 205820' (same split)
+WARN:  near-duplicate (dHash 4, aHash 5): train/'Screenshot 2023-11-06 204845' ~ train/'Screenshot 2023-11-06 205843' (same split)
+WARN:  near-duplicate (dHash 3, aHash 0): train/'Screenshot 2023-11-06 205031' ~ train/'Screenshot 2023-11-06 205909' (same split)
+WARN:  near-duplicate (dHash 0, aHash 0): train/'Screenshot 2023-11-06 205209' ~ train/'Screenshot 2023-11-06 210001' (same split)
+WARN:  near-duplicate (dHash 1, aHash 0): train/'Screenshot 2023-11-06 205231' ~ train/'Screenshot 2023-11-06 210009' (same split)
+WARN:  near-duplicate (dHash 0, aHash 0): train/'Screenshot 2023-11-06 205456' ~ train/'Screenshot 2023-11-06 210040' (same split)
+WARN:  near-duplicate (dHash 1, aHash 0): train/'Screenshot 2023-11-06 205521' ~ train/'Screenshot 2023-11-06 210454' (same split)
+WARN:  near-duplicate (dHash 0, aHash 0): train/'Screenshot 2023-11-06 205549' ~ train/'Screenshot 2023-11-06 210050' (same split)
+WARN:  near-duplicate (dHash 4, aHash 29): train/'Screenshot 2023-11-06 205621' ~ train/'Screenshot 2023-11-06 210135' (same split)
+WARN:  near-duplicate (dHash 2, aHash 5): train/'Screenshot 2023-11-06 205820' ~ train/'Screenshot 2023-11-06 205843' (same split)
+ERROR: known near-duplicate pair split across sets: train/'Screenshot 2023-11-06 210025' ~ test/'Screenshot 2023-11-06 205306'
+cross-split: same file name=0, identical bytes=0, near-duplicates (dHash<=6)=3, known pairs split=1
+
+capture date (from file name) x content, all splits:
+  2023-11-05: 112 images (train/spill=83, train/background=1, train/no label=2, val/spill=17, test/spill=8, test/background=1)
+  2023-11-06: 95 images (train/background=79, val/background=5, test/background=11)
+
+class ids used in labels: {0: 111} (names: ['Oil spill'])
+
+RESULT: 6 error(s), 13 warning(s) -> FAIL

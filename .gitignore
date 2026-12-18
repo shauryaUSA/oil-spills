@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# YOLOv5 outputs and caches (regenerated on every run)
+runs/
+*.cache
+*.cache.npy
+
+# Weights produced by training. yolov5s.pt (the COCO-pretrained starting
+# checkpoint) is tracked on purpose; anything else is ignored.
+*.pt
+!/yolov5s.pt
+*.onnx
+*.engine
+*.torchscript
+
+# Experiment-tracker local logs (may contain hostnames, IPs, user names)
+.cometml-runs/
+.comet.config
+wandb/
